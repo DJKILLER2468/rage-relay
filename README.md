@@ -4,6 +4,23 @@ Online trap-platformer race. Two to four players join with a six-character room 
 
 **Live game:** https://rage-relay-yuvraj.yuvrajsinha6789.chatgpt.site
 
+## Project context
+
+Independent student project developed with AI-assisted coding tools. The goal is a low-friction browser multiplayer experience with keyboard and touch support. The repository documents both WebSocket and polling transports; the live deployment configuration must be checked separately.
+
+```mermaid
+flowchart LR
+  A[Browser game] --> B[Worker or HTTP API]
+  B --> C[Room state]
+  C --> A
+```
+
+## Known limitations
+
+- Client movement is not fully server-authoritative; competitive anti-cheat is not implemented.
+- Network simulation exercises functions with synthetic delay and loss, not real socket connections.
+- Live deployment and browser compatibility require separate testing.
+
 ## Rules
 
 A finish records a player’s result, but does not end the session. After the finish, players can vote to launch the next map; everyone must vote before the campaign advances. The tenth map ends the campaign. Runners can pass through one another. Trap schedules use a shared server clock; collapsing floors are triggered separately for each runner. Deaths cost time and return the runner to their last checkpoint. Four character designs have identical movement and hitboxes. The host selects the starting map in the lobby; all players receive that choice with the room state.
